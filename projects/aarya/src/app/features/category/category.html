@@ -1,0 +1,54 @@
+
+  <main class="container category-layout">
+    <!-- Filtering Left Sidebar -->
+    <aside class="sidebar">
+      <div class="filter-group">
+        <h5>Collections</h5>
+        <label><input type="checkbox" checked> Banarasi Weaves</label>
+        <label><input type="checkbox"> Chikankari Work</label>
+        <label><input type="checkbox"> Modern Fusion</label>
+      </div>
+      <div class="filter-group">
+        <h5>Price Range</h5>
+        <label><input type="checkbox"> Under $100</label>
+        <label><input type="checkbox"> $100 - $250</label>
+        <label><input type="checkbox"> Above $250</label>
+      </div>
+    </aside>
+
+    <!-- Main Results Grid Display -->
+    <section>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+        <p style="color:#64748B;">Showing {{total()}} exquisite products</p>
+        <select style="padding:8px 12px; border-radius:8px; border:1px solid #E2E8F0; background:white;">
+          <option>Sort By: Featured</option>
+          <option>Price: Low to High</option>
+          <option>Price: High to Low</option>
+        </select>
+      </div>
+
+      <div class="product-grid">
+          @for(product of products(); track product.id) {
+      <div class="product-card">
+        <div class="image-wrapper">
+          <span class="badge-tag">New</span>
+          <div class="wishlist-btn">&hearts;</div>
+          <a routerLink="/product/{{product.id}}"><img src="{{product.thumbnail}}" alt="{{product.title}}"></a>
+        </div>
+        <div class="content">
+          <div class="brand">{{product.brand}}</div>
+          <a routerLink="/product/{{product.id}}"><h4 class="title">{{product.title}}</h4></a>
+          <div class="meta">
+            <div class="price-box">
+              <span class="current">Rs {{product.price | number:'1.2-2'}}</span>
+              <!-- <span class="old">Rs {{product.oldPrice | number:'1.2-2'}}</span> -->
+            </div>
+            <div class="add-to-cart-icon">Add to Cart</div>
+          </div>
+        </div>
+      </div>
+      } 
+
+      </div>
+    </section>
+  </main>

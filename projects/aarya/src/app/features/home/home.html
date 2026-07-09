@@ -1,0 +1,77 @@
+<main class="container">
+    <!-- Hero Showcase Section -->
+    <section class="hero">
+      <div class="">
+        <img src="../../assets/banner1.webp" alt="" width="100%">
+        <!-- <div class="text-side">
+          <h1>Heritage Luxury, <span>Modern Grace</span></h1>
+          <p>Explore curated premium traditional apparel and artisanal luxury house decorative items designed for modern lifestyle spaces.</p>
+          <a routerLink="category.html" class="btn btn--secondary">Explore Collections</a>
+        </div>
+        <div class="img-side">
+          <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80" alt="Premium Ethnic Attire">
+        </div> -->
+      </div>
+    </section>
+
+    <!-- Categories Strip -->
+    <h3 class="section-title">Shop by Category</h3>
+    <div class="cat-scroll">
+      <a routerLink="category/women" class="cat-card"><div class="icon-placeholder">👗</div>Women</a>
+      <a routerLink="category/girl" class="cat-card"><div class="icon-placeholder">👧</div>Girl</a>
+      <a routerLink="category/home-decorative" class="cat-card"><div class="icon-placeholder">🏺</div>Home Decorative</a>
+      <a routerLink="category/jewelry" class="cat-card"><div class="icon-placeholder">✨</div>Jewelry</a>
+    </div>
+
+    <!-- Featured Products Showcase Grid -->
+    <h3 class="section-title">Trending Masterpieces</h3>
+    <div class="product-grid">
+      @for(product of products(); track product.id) {
+      <div class="product-card">
+        <div class="image-wrapper">
+          <span class="badge-tag">New</span>
+          <div class="wishlist-btn">&hearts;</div>
+          <a routerLink="product/{{product.id}}"><img src="{{product.thumbnail}}" alt="{{product.title}}"></a>
+        </div>
+        <div class="content">
+          <div class="brand">{{product.brand}}</div>
+          <a routerLink="product/{{product.id}}"><h4 class="title">{{product.title}}</h4></a>
+          <div class="meta">
+            <div class="price-box">
+              <span class="current">Rs {{product.price | number:'1.2-2'}}</span>
+              <!-- <span class="old">Rs {{product.oldPrice | number:'1.2-2'}}</span> -->
+            </div>
+            <div class="add-to-cart-icon">Add to Cart</div>
+          </div>
+        </div>
+      </div>
+      }
+  
+    </div>
+
+    <!-- Recent view Products  Grid -->
+    <h3 class="section-title">Recently Viewed</h3>
+    <div class="product-grid">
+      @for(product of recentlyViewedProducts(); track product.id) {
+      <div class="product-card">
+        <div class="image-wrapper">
+          <span class="badge-tag">New</span>
+          <div class="wishlist-btn">&hearts;</div>
+          <a routerLink="product/{{product.id}}"><img src="{{product.thumbnail}}" alt="{{product.title}}"></a>
+        </div>
+        <div class="content">
+          <div class="brand">{{product.brand}}</div>
+          <a routerLink="product/{{product.id}}"><h4 class="title">{{product.title}}</h4></a>
+          <div class="meta">
+            <div class="price-box">
+              <span class="current">Rs {{product.price | number:'1.2-2'}}</span>
+              <!-- <span class="old">Rs {{product.oldPrice | number:'1.2-2'}}</span> -->
+            </div>
+            <div class="add-to-cart-icon">Add to Cart</div>
+          </div>
+        </div>
+      </div>
+      }
+  
+    </div>
+  </main>

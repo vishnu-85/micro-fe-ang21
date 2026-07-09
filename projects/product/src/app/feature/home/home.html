@@ -1,0 +1,50 @@
+ 
+  <main class="container product-detail-grid">
+    @if (product(); as product) {
+    <!-- Visual Display Galleries -->
+    <div class="gallery">
+      <div class="main-img">
+        <img src="{{ product?.thumbnail }}" alt="{{ product?.title }}" />
+      </div>
+      <div class="sub-imgs">
+          @for (item of product.images; track $index) {
+            <img [src]="item" alt="">
+          }
+      </div>
+    </div>
+
+    <!-- Descriptive Content Panel -->
+    <div class="info">
+      <div class="path">Women / Sarees / Banarasi</div>
+      <h1>{{ product?.title }}</h1>
+      
+      <div class="rating">
+        &#9733;&#9733;&#9733;&#9733;&#9733; <span>({{product?.reviews.length}} Verified Reviews)</span>
+      </div>
+
+      <div class="price-row">
+        <span class="price">Rs {{ product?.price | number:'1.2-2' }}</span>
+        <!-- <span class="old-price">Rs {{ product?.originalPrice | number:'1.2-2' }}</span> -->
+        <!-- <span class="discount">Save {{ product?.discount }}%</span> -->
+      </div>
+
+      <p class="desc">{{ product?.description }}</p>
+
+      <!-- <div class="selector-group">
+        <h5>Select Blouse Size</h5>
+        <div class="sizes">
+          <button>S</button>
+          <button class="active">M</button>
+          <button>L</button>
+          <button>XL</button>
+        </div>
+      </div> -->
+
+      <div class="purchase-actions">
+        <button class="btn btn--primary">Add To Shopping Bag</button>
+        <button class="btn btn--outline">&hearts; Save To Wishlist</button>
+      </div>
+    </div>
+    }
+  </main>
+ 
