@@ -15,12 +15,10 @@
 
     <!-- Descriptive Content Panel -->
     <div class="info">
-      <div class="path">Women / Sarees / Banarasi</div>
+      <!-- <div class="path">Women / Sarees / Banarasi</div> -->
       <h1>{{ product?.title }}</h1>
       
-      <div class="rating">
-        &#9733;&#9733;&#9733;&#9733;&#9733; <span>({{product?.reviews.length}} Verified Reviews)</span>
-      </div>
+      <app-rating [rating]="product?.rating"></app-rating>
 
       <div class="price-row">
         <span class="price">Rs {{ product?.price | number:'1.2-2' }}</span>

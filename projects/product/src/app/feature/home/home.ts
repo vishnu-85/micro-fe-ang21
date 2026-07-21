@@ -2,10 +2,11 @@ import { CommonModule } from '@angular/common';
 import { Component, signal } from '@angular/core'; 
 import { ProductService } from '../../services/product.services';
 import { ActivatedRoute } from '@angular/router';
+import { RatingComponent } from '../../code/rating/rating';
 
 @Component({
   selector: 'app-product',
-  imports: [CommonModule],
+  imports: [CommonModule, RatingComponent],
   templateUrl: './home.html'
 })
 export class ProductComponent { 
