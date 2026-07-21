@@ -4,15 +4,15 @@
     <aside class="sidebar">
       <div class="filter-group">
         <h5>Collections</h5>
-        <label><input type="checkbox" checked> Banarasi Weaves</label>
+        <label><input type="checkbox"> Banarasi Weaves</label>
         <label><input type="checkbox"> Chikankari Work</label>
         <label><input type="checkbox"> Modern Fusion</label>
       </div>
       <div class="filter-group">
         <h5>Price Range</h5>
-        <label><input type="checkbox"> Under $100</label>
-        <label><input type="checkbox"> $100 - $250</label>
-        <label><input type="checkbox"> Above $250</label>
+        <label><input type="checkbox"> Under Rs 100</label>
+        <label><input type="checkbox"> Rs 100 - Rs 500</label>
+        <label><input type="checkbox"> Above Rs 500</label>
       </div>
     </aside>
 
@@ -36,7 +36,8 @@
           <a routerLink="/product/{{product.id}}"><img src="{{product.thumbnail}}" alt="{{product.title}}"></a>
         </div>
         <div class="content">
-          <div class="brand">{{product.brand}}</div>
+          @if (product.rating){<app-rating [rating]="(product.rating)"></app-rating>} 
+          @if(product.brand){<div class="brand">{{product.brand}}</div>}
           <a routerLink="/product/{{product.id}}"><h4 class="title">{{product.title}}</h4></a>
           <div class="meta">
             <div class="price-box">

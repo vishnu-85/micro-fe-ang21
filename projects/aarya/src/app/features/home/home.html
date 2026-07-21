@@ -17,10 +17,12 @@
     <!-- Categories Strip -->
     <h3 class="section-title">Shop by Category</h3>
     <div class="cat-scroll">
-      <a routerLink="category/women" class="cat-card"><div class="icon-placeholder">👗</div>Women</a>
-      <a routerLink="category/girl" class="cat-card"><div class="icon-placeholder">👧</div>Girl</a>
-      <a routerLink="category/home-decorative" class="cat-card"><div class="icon-placeholder">🏺</div>Home Decorative</a>
-      <a routerLink="category/jewelry" class="cat-card"><div class="icon-placeholder">✨</div>Jewelry</a>
+      @for (item of menu(); track item.name) {
+        <a [routerLink]="item.link" class="cat-card">
+          <div class="icon-placeholder">{{ item.icon }}</div>
+          {{ item.name }}
+        </a>
+      }
     </div>
 
     <!-- Featured Products Showcase Grid -->

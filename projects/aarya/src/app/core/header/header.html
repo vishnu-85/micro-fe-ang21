@@ -5,10 +5,9 @@
     </a>
     
     <ul class="menu">
-      <li><a [routerLink]="'/category/women'" class="active">Women</a></li>
-      <li><a [routerLink]="'/category/girl'">Girl</a></li>
-      <li><a [routerLink]="'/category/home-decorative'">Home Decorative</a></li>
-      <li><a [routerLink]="'/category/jewelry'">Jewelry</a></li>
+      @for(item of menu(); track item.name) {
+        <li><a [routerLink]="item.link" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{item.name}}</a></li>
+      }
     </ul>
 
     <div class="search-bar">

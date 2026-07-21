@@ -2,6 +2,7 @@ import { Component, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { ProductService } from "../../services/product.services";
 import { CommonModule } from "@angular/common";
+import { Menu } from "../../core/menu";
 
 @Component({
   selector: 'app-home',
@@ -13,6 +14,7 @@ export class HomeComponent {
 
   products:any = signal([]);
   recentlyViewedProducts:any = signal([]);
+  menu= signal(Menu);
 
   constructor(private productService: ProductService) {
     

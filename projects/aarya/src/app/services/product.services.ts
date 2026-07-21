@@ -15,4 +15,11 @@ export class ProductService {
     getProductById(id: string){
         return this.httpClient.get(`https://dummyjson.com/products/${id}`);
     }
+
+    getCategory(){
+        return this.httpClient.get(`https://dummyjson.com/products/category-list`);
+    }
+    getCategoryProduct(category: string){
+        return this.httpClient.get(`https://dummyjson.com/products/category/${category}`);
+    }
 }

@@ -1,3 +1,4 @@
+@use "sass:color";
 // ==========================================
 // 1. VARIABLES & DESIGN THEME
 // ==========================================
@@ -76,16 +77,22 @@ input, button, select {
   transition: $transition;
   gap: 8px;
 
-  &--primary {
+ &--primary {
     background-color: $color-primary;
     color: white;
-    &:hover { background-color: darken($color-primary, 8%); }
+
+    &:hover {
+      background-color: color.adjust($color-primary, $lightness: 8%);
+    }
   }
 
   &--secondary {
     background-color: $color-secondary;
     color: white;
-    &:hover { background-color: lighten($color-secondary, 10%); }
+
+    &:hover {
+      background-color: color.adjust($color-secondary, $lightness: 10%);
+    }
   }
 
   &--outline {

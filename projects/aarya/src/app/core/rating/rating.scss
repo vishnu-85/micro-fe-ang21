@@ -1,0 +1,40 @@
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: Arial, sans-serif;
+}
+
+.rating-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.stars {
+  display: flex;
+  gap: 2px;
+}
+
+.star {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.full {
+  color: #ff9800;
+}
+
+.empty {
+  color: #d6d6d6;
+}
+
+.half {
+  background: linear-gradient(
+    to right,
+    #ff9800 55%,
+    #d6d6d6 45%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
